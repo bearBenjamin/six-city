@@ -1,4 +1,4 @@
-import Card from '../../components/card/card';
+import { ListCard } from '../../components/list-card/list-card';
 import { type Offer } from '../../types/offer';
 
 type MainPageProps = {
@@ -6,7 +6,6 @@ type MainPageProps = {
 }
 
 function MainPage({offers}: MainPageProps): JSX.Element {
-  const listOffers = offers.map((offer) => <Card key={`${offer.id}`} offer={offer} />);
   return (
     <div className="page page--gray page--main">
       <header className="header">
@@ -95,9 +94,7 @@ function MainPage({offers}: MainPageProps): JSX.Element {
                   <li className="places__option" tabIndex={0}>Top rated first</li>
                 </ul>
               </form>
-              <div className="cities__places-list places__list tabs__content">
-                {listOffers}
-              </div>
+              <ListCard offers={offers} />
             </section>
             <div className="cities__right-section">
               <section className="cities__map map"></section>
