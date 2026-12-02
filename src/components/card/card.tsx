@@ -1,4 +1,45 @@
-function Card() {
+import { type Offer } from '../../types/offer';
+
+type CardProps = {
+  offer: Offer;
+}
+
+function Card({offer}: CardProps) {
+  const {
+    id,
+    price,
+    rating,
+    title,
+    isPremium,
+    isFavorite,
+    previewImage,
+    type,
+    city
+  } = offer;
+
+  const { name } = city;
+
+  // eslint-disable-next-line no-console
+  console.log('id: ', id);
+  // eslint-disable-next-line no-console
+  console.log('price: ', price);
+  // eslint-disable-next-line no-console
+  console.log('rating: ', rating);
+  // eslint-disable-next-line no-console
+  console.log('title: ', title);
+  // eslint-disable-next-line no-console
+  console.log('isPremium: ', isPremium);
+  // eslint-disable-next-line no-console
+  console.log('isFavorite: ', isFavorite);
+  // eslint-disable-next-line no-console
+  console.log('previewImage: ', previewImage);
+  // eslint-disable-next-line no-console
+  console.log('type: ', type);
+  // eslint-disable-next-line no-console
+  console.log('city: ', city);
+  // eslint-disable-next-line no-console
+  console.log('name: ', name);
+
   return (
     <article className="cities__place-card place-card">
       <div className="place-card__mark">
@@ -18,7 +59,7 @@ function Card() {
       <div className="place-card__info">
         <div className="place-card__price-wrapper">
           <div className="place-card__price">
-            <b className="place-card__price-value">&euro;120</b>
+            <b className="place-card__price-value">&euro;{price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
           <button className="place-card__bookmark-button button" type="button">
