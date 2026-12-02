@@ -5,7 +5,7 @@ import OfferPage from '../../pages/offer/offer-page';
 import NotFoundPage from '../../pages/not-found-page/not-found-page';
 import PrivateRoute from '../../pages/private-route/private-route';
 import { AppRoute, AuthorizationStatus } from '../../const';
-import { type Offer } from '../../types/offer';
+import { type Offer } from '../../types/types';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
@@ -17,16 +17,13 @@ function App({ offers }: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path={AppRoute.Main}
-          element={<MainPage offers={offers} />}
-        />
+        <Route path={AppRoute.Main} element={<MainPage offers={offers} />} />
         <Route path={AppRoute.Login} element={<LoginPage />} />
         <Route
           path={AppRoute.Favorites}
           element={
-            <PrivateRoute autorizationStatus={AuthorizationStatus.NoAuth}>
-              <FavoritesPage />
+            <PrivateRoute autorizationStatus={AuthorizationStatus.Auth}>
+              <FavoritesPage offers={offers} />
             </PrivateRoute>
           }
         />

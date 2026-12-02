@@ -13,3 +13,5 @@ export type Offer = {
   type: 'apartment' | 'room' | 'house' | 'hotel';
   city: City;
 }
+
+export type CardType = 'cities' | 'favorites';

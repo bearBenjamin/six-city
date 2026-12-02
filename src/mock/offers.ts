@@ -1,4 +1,4 @@
-import { Offer } from '../types/offer';
+import { Offer } from '../types/types';
 
 export const offers: Offer[] = [
   {
@@ -18,7 +18,7 @@ export const offers: Offer[] = [
     id: 2,
     price: 327,
     rating: 4.4,
-    title: 'Beautiful & luxurious apartment at great location',
+    title: 'The Joshua Tree House',
     isPremium: false,
     isFavorite: false,
     previewImage: 'img/apartment-02.jpg',
@@ -31,8 +31,8 @@ export const offers: Offer[] = [
     id: 3,
     price: 208,
     rating: 2.3,
-    title: 'The Joshua Tree House',
-    isPremium: false,
+    title: 'The best room at location',
+    isPremium: true,
     isFavorite: false,
     previewImage: 'img/apartment-03.jpg',
     type: 'room',
@@ -44,7 +44,7 @@ export const offers: Offer[] = [
     id: 4,
     price: 100,
     rating: 3.2,
-    title: 'Luxurious & beautiful apartment at great location',
+    title: 'Luxurious & beautiful hotel at great location',
     isPremium: false,
     isFavorite: true,
     previewImage: 'img/apartment-01.jpg',

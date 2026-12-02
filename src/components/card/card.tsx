@@ -1,10 +1,15 @@
-import { type Offer } from '../../types/offer';
+import { type Offer, type CardType } from '../../types/types';
+import { STEP_RATING, CARD_IMAGE_SIZES, AppRoute } from '../../const';
+import { getRatingWidth, capitalizeFirstLetter } from '../../utils/utils';
+import { Link, generatePath } from 'react-router-dom';
 
 type CardProps = {
   offer: Offer;
-}
+  cardType?: CardType;
+  onCardHover?: (offerId: Offer['id'] | null) => void;
+};
 
-function Card({offer}: CardProps) {
+function Card({ offer, cardType = 'cities', onCardHover }: CardProps) {
   const {
     id,
     price,
@@ -14,55 +19,52 @@ function Card({offer}: CardProps) {
     isFavorite,
     previewImage,
     type,
-    city
   } = offer;
 
-  const { name } = city;
+  const { width, height } = CARD_IMAGE_SIZES[cardType];
 
-  // eslint-disable-next-line no-console
-  console.log('id: ', id);
-  // eslint-disable-next-line no-console
-  console.log('price: ', price);
-  // eslint-disable-next-line no-console
-  console.log('rating: ', rating);
-  // eslint-disable-next-line no-console
-  console.log('title: ', title);
-  // eslint-disable-next-line no-console
-  console.log('isPremium: ', isPremium);
-  // eslint-disable-next-line no-console
-  console.log('isFavorite: ', isFavorite);
-  // eslint-disable-next-line no-console
-  console.log('previewImage: ', previewImage);
-  // eslint-disable-next-line no-console
-  console.log('type: ', type);
-  // eslint-disable-next-line no-console
-  console.log('city: ', city);
-  // eslint-disable-next-line no-console
-  console.log('name: ', name);
+  const handleMouseEnter = () => {
+    onCardHover?.(id);
+  };
+
+  const handleMouseLeave = () => {
+    onCardHover?.(null);
+  };
 
   return (
-    <article className="cities__place-card place-card">
-      <div className="place-card__mark">
-        <span>Premium</span>
-      </div>
-      <div className="cities__image-wrapper place-card__image-wrapper">
+    <article
+      className={`${cardType}__place-card place-card`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {isPremium && (
+        <div className="place-card__mark">
+          <span>Premium</span>
+        </div>
+      )}
+      <div className={`${cardType}__image-wrapper place-card__image-wrapper`}>
         <a href="#">
           <img
             className="place-card__image"
-            src="img/apartment-01.jpg"
-            width="260"
-            height="200"
-            alt="Place"
+            src={`${previewImage}`}
+            width={width}
+            height={height}
+            alt={title}
           />
         </a>
       </div>
-      <div className="place-card__info">
+      <div
+        className={`${cardType === 'favorites' ? 'favorites__card-info ' : ''}place-card__info`}
+      >
         <div className="place-card__price-wrapper">
           <div className="place-card__price">
             <b className="place-card__price-value">&euro;{price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
-          <button className="place-card__bookmark-button button" type="button">
+          <button
+            className={`place-card__bookmark-button button ${isFavorite ? 'place-card__bookmark-button--active' : ''}`}
+            type="button"
+          >
             <svg className="place-card__bookmark-icon" width="18" height="19">
               <use xlinkHref="#icon-bookmark"></use>
             </svg>
@@ -71,14 +73,16 @@ function Card({offer}: CardProps) {
         </div>
         <div className="place-card__rating rating">
           <div className="place-card__stars rating__stars">
-            <span style={{ width: '80%' }}></span>
+            <span style={{ width: getRatingWidth(rating, STEP_RATING) }}></span>
             <span className="visually-hidden">Rating</span>
           </div>
         </div>
         <h2 className="place-card__name">
-          <a href="#">Beautiful &amp; luxurious apartment at great location</a>
+          <Link to={generatePath(AppRoute.Room, { id: String(id) })}>
+            {title}
+          </Link>
         </h2>
-        <p className="place-card__type">Apartment</p>
+        <p className="place-card__type">{`${capitalizeFirstLetter(type)}`}</p>
       </div>
     </article>
   );

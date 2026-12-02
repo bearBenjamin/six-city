@@ -1,3 +1,12 @@
+import { type CardType } from './types/types';
+
+const STEP_RATING = 20;
+
+const CARD_IMAGE_SIZES: Record<CardType, { width: number; height: number }> = {
+  cities: { width: 260, height: 200 },
+  favorites: { width: 150, height: 110 },
+};
+
 enum AppRoute {
   Main = '/',
   Login = '/login',
@@ -11,4 +20,4 @@ enum AuthorizationStatus {
   Unknow = 'UNKNOW'
 }
 
-export { AppRoute, AuthorizationStatus };
+export { STEP_RATING, CARD_IMAGE_SIZES, AppRoute, AuthorizationStatus };
