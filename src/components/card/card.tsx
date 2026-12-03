@@ -43,7 +43,7 @@ function Card({ offer, cardType = 'cities', onCardHover }: CardProps) {
         </div>
       )}
       <div className={`${cardType}__image-wrapper place-card__image-wrapper`}>
-        <a href="#">
+        <Link to="#">
           <img
             className="place-card__image"
             src={`${previewImage}`}
@@ -51,7 +51,7 @@ function Card({ offer, cardType = 'cities', onCardHover }: CardProps) {
             height={height}
             alt={title}
           />
-        </a>
+        </Link>
       </div>
       <div
         className={`${cardType === 'favorites' ? 'favorites__card-info ' : ''}place-card__info`}

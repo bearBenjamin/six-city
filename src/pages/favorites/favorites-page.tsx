@@ -1,6 +1,7 @@
 import Logo from '../../components/logo/logo';
 import { type Offer } from '../../types/types';
 import Card from '../../components/card/card';
+import { Link } from 'react-router-dom';
 
 type FavoritePageProps = {
   offers: Offer[];
@@ -37,20 +38,20 @@ function FavoritesPage({ offers }: FavoritePageProps) {
             <nav className="header__nav">
               <ul className="header__nav-list">
                 <li className="header__nav-item user">
-                  <a
+                  <Link
                     className="header__nav-link header__nav-link--profile"
-                    href="#"
+                    to="/favorites"
                   >
                     <div className="header__avatar-wrapper user__avatar-wrapper"></div>
                     <span className="header__user-name user__name">
                       Oliver.conner@gmail.com
                     </span>
-                  </a>
+                  </Link>
                 </li>
                 <li className="header__nav-item">
-                  <a className="header__nav-link" href="#">
+                  <Link className="header__nav-link" to="/">
                     <span className="header__signout">Sign out</span>
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </nav>
@@ -67,9 +68,9 @@ function FavoritesPage({ offers }: FavoritePageProps) {
                 <li key={citi} className="favorites__locations-items">
                   <div className="favorites__locations locations locations--current">
                     <div className="locations__item">
-                      <a className="locations__item-link" href="#">
+                      <Link className="locations__item-link" to="#">
                         <span>{citi}</span>
-                      </a>
+                      </Link>
                     </div>
                   </div>
                   <div className="favorites__places">
