@@ -66,7 +66,7 @@ export function FormReview() {
         <button
           className="reviews__submit form__submit button"
           type="submit"
-          disabled={!isDisabled}
+          disabled={isDisabled}
         >
           Submit
         </button>
