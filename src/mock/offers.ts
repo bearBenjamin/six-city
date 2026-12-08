@@ -12,6 +12,16 @@ export const offers: Offer[] = [
     type: 'apartment',
     city: {
       name: 'Amsterdam',
+      location: {
+        latitude: 52.37454,
+        longitude: 4.897976,
+        zoom: 12,
+      }
+    },
+    location: {
+      latitude: 52.3909553943508,
+      longitude: 4.85309666406198,
+      zoom: 16
     }
   },
   {
@@ -24,7 +34,17 @@ export const offers: Offer[] = [
     previewImage: 'img/apartment-02.jpg',
     type: 'house',
     city: {
-      name: 'Hamburg',
+      name: 'Amsterdam',
+      location: {
+        latitude: 52.37454,
+        longitude: 4.897976,
+        zoom: 12,
+      }
+    },
+    location: {
+      latitude: 52.3609553943508,
+      longitude: 4.85309666406198,
+      zoom: 16,
     }
   },
   {
@@ -37,7 +57,17 @@ export const offers: Offer[] = [
     previewImage: 'img/apartment-03.jpg',
     type: 'room',
     city: {
-      name: 'Hamburg',
+      name: 'Amsterdam',
+      location: {
+        latitude: 52.37454,
+        longitude: 4.897976,
+        zoom: 12,
+      }
+    },
+    location: {
+      latitude: 52.3909553943508,
+      longitude: 4.929309666406198,
+      zoom: 16,
     }
   },
   {
@@ -50,7 +80,17 @@ export const offers: Offer[] = [
     previewImage: 'img/apartment-01.jpg',
     type: 'hotel',
     city: {
-      name: 'Amsterdam'
+      name: 'Amsterdam',
+      location: {
+        latitude: 52.37454,
+        longitude: 4.897976,
+        zoom: 12,
+      }
+    },
+    location: {
+      latitude: 52.3809553943508,
+      longitude: 4.939309666406198,
+      zoom: 16,
     }
   },
 ];
