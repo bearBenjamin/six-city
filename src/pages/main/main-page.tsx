@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ListCard } from '../../components/list-card/list-card';
+import { Map } from '../../components/map/map';
 import { type Offer } from '../../types/types';
 import { Link } from 'react-router-dom';
 
@@ -15,6 +16,8 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
   const handleCardHover = (offerId: Offer['id'] | null) => {
     setActiveId(offerId);
   };
+
+  const selectedOffer: Offer | undefined = offers.find((offer) => offer.id === activeId);
 
   return (
     <div className="page page--gray page--main">
@@ -130,7 +133,9 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
               <ListCard offers={offers} onCardHover={handleCardHover} />
             </section>
             <div className="cities__right-section">
-              <section className="cities__map map"></section>
+              <section className="cities__map map">
+                <Map city={offers[0].city} offers={offers} selectedOffer={selectedOffer} />
+              </section>
             </div>
           </div>
         </div>
