@@ -133,9 +133,7 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
               <ListCard offers={offers} onCardHover={handleCardHover} />
             </section>
             <div className="cities__right-section">
-              <section className="cities__map map">
-                <Map city={offers[0].city} offers={offers} selectedOffer={selectedOffer} />
-              </section>
+              <Map city={offers[0].city} offers={offers} selectedOffer={selectedOffer} />
             </div>
           </div>
         </div>

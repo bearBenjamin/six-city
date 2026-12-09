@@ -1,15 +1,15 @@
-export type City = {
+type City = {
   name: string;
   location: Location;
 }
 
-export type Location = {
+type Location = {
   latitude: number;
   longitude: number;
   zoom: number;
 }
 
-export type Offer = {
+type Offer = {
   id: number;
   price: number;
   rating: number;
@@ -22,6 +22,16 @@ export type Offer = {
   location: Location;
 }
 
-export type CardType = 'cities' | 'favorites';
+type CardType = 'cities' | 'favorites';
+type ClassPage = 'cities' | 'property';
 
-export type RatingTitles = Record<number, string>
+type RatingTitles = Record<number, string>
+
+export {
+  type City,
+  type Location,
+  type Offer,
+  type CardType,
+  type ClassPage,
+  type RatingTitles
+};

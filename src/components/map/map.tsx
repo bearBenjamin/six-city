@@ -1,29 +1,41 @@
-import { useRef, useEffect} from 'react';
+import { useRef, useEffect } from 'react';
 import { useMap } from '../../hooks/useMap/useMap';
-import {Icon, Marker, layerGroup} from 'leaflet';
-import { type Offer, type City } from '../../types/types';
+import { Icon, Marker, layerGroup } from 'leaflet';
+import {
+  URL_DEFAULT_CUSTOM_ICON,
+  URL_CURRENT_CUSTOM_ICON,
+  MARKER_SIZE,
+  MARKER_ANCHOR,
+} from '../../const';
+import { type Offer, type City, type ClassPage } from '../../types/types';
 import 'leaflet/dist/leaflet.css';
 
 type MapProps = {
   offers: Offer[];
   city: City;
-  selectedOffer: Offer | undefined;
-}
+  selectedOffer?: Offer | undefined;
+  classPage?: ClassPage;
+};
 
 const defaultCustomIcon = new Icon({
-  iconUrl: 'img/pin.svg',
-  iconSize: [40, 40],
-  iconAnchor: [20, 40]
+  iconUrl: URL_DEFAULT_CUSTOM_ICON,
+  iconSize: MARKER_SIZE,
+  iconAnchor: MARKER_ANCHOR,
 });
 
 const currentCustomIcon = new Icon({
-  iconUrl: 'img/pin-active.svg',
-  iconSize: [40, 40],
-  iconAnchor: [20, 40]
+  iconUrl: URL_CURRENT_CUSTOM_ICON,
+  iconSize: MARKER_SIZE,
+  iconAnchor: MARKER_ANCHOR,
 });
 
-export function Map({ city, offers, selectedOffer }: MapProps) {
-  const mapRef = useRef<HTMLDivElement | null>(null);
+export function Map({
+  city,
+  offers,
+  selectedOffer,
+  classPage = 'cities',
+}: MapProps): JSX.Element {
+  const mapRef = useRef<HTMLElement | null>(null);
   const map = useMap(mapRef, city);
 
   useEffect(() => {
@@ -32,14 +44,14 @@ export function Map({ city, offers, selectedOffer }: MapProps) {
       offers.forEach((offer) => {
         const marker = new Marker({
           lat: offer.location.latitude,
-          lng: offer.location.longitude
+          lng: offer.location.longitude,
         });
 
         marker
           .setIcon(
             selectedOffer !== undefined && offer.id === selectedOffer.id
               ? currentCustomIcon
-              : defaultCustomIcon
+              : defaultCustomIcon,
           )
           .addTo(markerLayer);
       });
@@ -50,23 +62,5 @@ export function Map({ city, offers, selectedOffer }: MapProps) {
     }
   }, [map, offers, selectedOffer]);
 
-  useEffect(() => {
-    if (map) {
-      map.setView(
-        {
-          lat: city.location.latitude,
-          lng: city.location.longitude,
-        },
-        city.location.zoom
-      );
-    }
-  }, [map, city]);
-
-  return (
-    <div
-      style={{height: '100%'}}
-      ref={mapRef}
-    >
-    </div>
-  );
+  return <section className={`${classPage}__map map`} ref={mapRef} />;
 }

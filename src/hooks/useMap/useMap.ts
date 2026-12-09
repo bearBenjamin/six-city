@@ -2,8 +2,7 @@ import { useState, useEffect, MutableRefObject, useRef } from 'react';
 import {Map, TileLayer} from 'leaflet';
 import { type City } from '../../types/types';
 
-export function useMap(mapRef: MutableRefObject<HTMLElement | null>, city: City) {
-
+export function useMap(mapRef: MutableRefObject<HTMLElement | null>, city: City): Map | null {
   const [map, setMap] = useState<Map | null>(null);
   const isRenderedRef = useRef<boolean>(false);
 
@@ -18,10 +17,10 @@ export function useMap(mapRef: MutableRefObject<HTMLElement | null>, city: City)
       });
 
       const layer = new TileLayer(
-        'https://openstreetmap.org{z}/{x}/{y}.png',
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
         {
           attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      '&copy; <a href="https://www.openstreetmap.org">OpenStreetMap</a> contributors',
         }
       );
 
@@ -31,6 +30,18 @@ export function useMap(mapRef: MutableRefObject<HTMLElement | null>, city: City)
       isRenderedRef.current = true;
     }
   }, [mapRef, city]);
+
+  useEffect(() => {
+    if (map) {
+      map.setView(
+        {
+          lat: city.location.latitude,
+          lng: city.location.longitude,
+        },
+        city.location.zoom
+      );
+    }
+  }, [map, city]);
 
   return map;
 }
