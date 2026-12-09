@@ -6,6 +6,7 @@ import { useParams } from 'react-router-dom';
 import { getRatingWidth, capitalizeFirstLetter } from '../../utils/utils';
 import { STEP_RATING } from '../../const';
 import { FormReview } from '../../components/form-reviews/form-review';
+import { Map } from '../../components/map/map';
 
 type OfferPageProps = {
   offers: Offer[];
@@ -234,7 +235,7 @@ function OfferPage({ offers }: OfferPageProps): JSX.Element {
               </section>
             </div>
           </div>
-          <section className="property__map map"></section>
+          <Map offers={offers} city={currentOffer.city} selectedOffer={currentOffer} classPage={'property'}/>
         </section>
         <div className="container">
           <section className="near-places places">

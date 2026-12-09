@@ -6,6 +6,12 @@ const STEP_RATING = 20;
 const MIN_REVIEW_LENGTH = 50;
 const MAX_REVIEW_LENGTN = 300;
 
+const URL_DEFAULT_CUSTOM_ICON = 'img/pin.svg';
+const URL_CURRENT_CUSTOM_ICON = 'img/pin-active.svg';
+
+const MARKER_SIZE: [number, number] = [40, 40];
+const MARKER_ANCHOR: [number, number] = [20, 40];
+
 const CARD_IMAGE_SIZES: Record<CardType, { width: number; height: number }> = {
   cities: { width: 260, height: 200 },
   favorites: { width: 150, height: 110 },
@@ -37,4 +43,18 @@ enum AuthorizationStatus {
   Unknow = 'UNKNOW'
 }
 
-export { MAX_COUNT_RATING, STEP_RATING, MIN_REVIEW_LENGTH, MAX_REVIEW_LENGTN, CARD_IMAGE_SIZES, RATING_STARS, RATING_TITLES, AppRoute, AuthorizationStatus };
+export {
+  MAX_COUNT_RATING,
+  STEP_RATING,
+  MIN_REVIEW_LENGTH,
+  MAX_REVIEW_LENGTN,
+  URL_DEFAULT_CUSTOM_ICON,
+  URL_CURRENT_CUSTOM_ICON,
+  MARKER_SIZE,
+  MARKER_ANCHOR,
+  CARD_IMAGE_SIZES,
+  RATING_STARS,
+  RATING_TITLES,
+  AppRoute,
+  AuthorizationStatus
+};
