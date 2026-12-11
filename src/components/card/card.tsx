@@ -1,15 +1,15 @@
 import { type Offer, type CardType } from '../../types/types';
-import { STEP_RATING, CARD_IMAGE_SIZES, AppRoute } from '../../const';
+import { STEP_RATING, CARD_IMAGE_SIZES, CARD_ARTICLE_CLASSES, AppRoute } from '../../const';
 import { getRatingWidth, capitalizeFirstLetter } from '../../utils/utils';
 import { Link, generatePath } from 'react-router-dom';
 
 type CardProps = {
   offer: Offer;
-  cardType?: CardType;
   onCardHover?: (offerId: Offer['id'] | null) => void;
+  cardType?: CardType;
 };
 
-function Card({ offer, cardType = 'cities', onCardHover }: CardProps) {
+function Card({ offer, onCardHover, cardType = 'cities'}: CardProps) {
   const {
     id,
     price,
@@ -33,7 +33,7 @@ function Card({ offer, cardType = 'cities', onCardHover }: CardProps) {
 
   return (
     <article
-      className={`${cardType}__place-card place-card`}
+      className={CARD_ARTICLE_CLASSES[cardType]}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >

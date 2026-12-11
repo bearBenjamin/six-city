@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ListCard } from '../../components/list-card/list-card';
-import { Map } from '../../components/map/map';
 import { type Offer } from '../../types/types';
 import { Link } from 'react-router-dom';
+import { Map } from '../../components/map/map';
 
 type MainPageProps = {
   offers: Offer[];
