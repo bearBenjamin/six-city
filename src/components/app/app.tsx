@@ -5,15 +5,16 @@ import OfferPage from '../../pages/offer/offer-page';
 import NotFoundPage from '../../pages/not-found-page/not-found-page';
 import PrivateRoute from '../../pages/private-route/private-route';
 import { AppRoute, AuthorizationStatus } from '../../const';
-import { type Offer } from '../../types/types';
+import { Review, type Offer } from '../../types/types';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 type AppProps = {
   offers: Offer[];
+  reviews: Review[];
 };
 
-function App({ offers }: AppProps): JSX.Element {
+function App({ offers, reviews }: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
@@ -27,7 +28,7 @@ function App({ offers }: AppProps): JSX.Element {
             </PrivateRoute>
           }
         />
-        <Route path={AppRoute.Room} element={<OfferPage offers={offers} />} />
+        <Route path={AppRoute.Room} element={<OfferPage offers={offers} reviews={reviews} authorizationStatus={AuthorizationStatus.Auth} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

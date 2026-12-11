@@ -15,7 +15,21 @@ const MARKER_ANCHOR: [number, number] = [20, 40];
 const CARD_IMAGE_SIZES: Record<CardType, { width: number; height: number }> = {
   cities: { width: 260, height: 200 },
   favorites: { width: 150, height: 110 },
+  'near-places': { width: 260, height: 200},
 };
+
+const LIST_CARD_CLASSES: Record<CardType, string> = {
+  cities: 'cities__places-list places__list tabs__content',
+  favorites: 'favorites__places',
+  'near-places': 'near-places__list places__list',
+};
+
+const CARD_ARTICLE_CLASSES: Record<CardType, string> = {
+  cities: 'cities__place-card place-card',
+  favorites: 'favorites__card place-card',
+  'near-places': 'near-places__card place-card',
+};
+
 
 const RATING_STARS = Array.from(
   { length: MAX_COUNT_RATING },
@@ -29,6 +43,10 @@ const RATING_TITLES: RatingTitles = {
   2: 'badly',
   1: 'terribly',
 };
+
+const REVIEW_LENGTH = 10;
+
+const COUNT_CHAR_DELETE = 10;
 
 enum AppRoute {
   Main = '/',
@@ -53,8 +71,12 @@ export {
   MARKER_SIZE,
   MARKER_ANCHOR,
   CARD_IMAGE_SIZES,
+  LIST_CARD_CLASSES,
+  CARD_ARTICLE_CLASSES,
   RATING_STARS,
   RATING_TITLES,
+  REVIEW_LENGTH,
+  COUNT_CHAR_DELETE,
   AppRoute,
   AuthorizationStatus
 };

@@ -22,10 +22,24 @@ type Offer = {
   location: Location;
 }
 
-type CardType = 'cities' | 'favorites';
+type CardType = 'cities' | 'favorites' | 'near-places';
 type ClassPage = 'cities' | 'property';
 
 type RatingTitles = Record<number, string>
+
+type User = {
+  name: string;
+  avatarUrl: string;
+  isPro: boolean;
+};
+
+type Review = {
+  id: number;
+  date: string;
+  user: User;
+  comment: string;
+  rating: number;
+};
 
 export {
   type City,
@@ -33,5 +47,7 @@ export {
   type Offer,
   type CardType,
   type ClassPage,
-  type RatingTitles
+  type RatingTitles,
+  type User,
+  type Review
 };

@@ -1,7 +1,7 @@
 import Logo from '../../components/logo/logo';
 import { type Offer } from '../../types/types';
-import Card from '../../components/card/card';
 import { Link } from 'react-router-dom';
+import { ListCard } from '../../components/list-card/list-card';
 
 type FavoritePageProps = {
   offers: Offer[];
@@ -73,11 +73,7 @@ function FavoritesPage({ offers }: FavoritePageProps) {
                       </Link>
                     </div>
                   </div>
-                  <div className="favorites__places">
-                    {citiOffers.map((offer) => (
-                      <Card key={offer.id} offer={offer} cardType="favorites" />
-                    ))}
-                  </div>
+                  <ListCard offers={citiOffers} cardType="favorites" />
                 </li>
               ))}
             </ul>
