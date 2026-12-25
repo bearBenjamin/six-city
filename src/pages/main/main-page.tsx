@@ -1,23 +1,26 @@
 import { useState } from 'react';
+import { Logo } from '../../components/logo/logo';
 import { ListCard } from '../../components/list-card/list-card';
 import { type Offer } from '../../types/types';
 import { Link } from 'react-router-dom';
 import { Map } from '../../components/map/map';
+import { CITIES } from '../../const';
+import { CityList } from '../../components/city-list/city-list';
+import { useAppSelector } from '../../hooks/index';
 
-type MainPageProps = {
-  offers: Offer[];
-};
+function MainPage(): JSX.Element {
+  const currentCity = useAppSelector((state) => state.city);
+  const offers = useAppSelector((state) => state.offers);
 
-function MainPage({ offers }: MainPageProps): JSX.Element {
+  const currentOffers = offers.filter((offer) => offer.city.name === currentCity.name);
+
   const [activeId, setActiveId] = useState<Offer['id'] | null>(null);
-  // eslint-disable-next-line no-console
-  console.log('activeId: ', activeId);
 
   const handleCardHover = (offerId: Offer['id'] | null) => {
     setActiveId(offerId);
   };
 
-  const selectedOffer: Offer | undefined = offers.find((offer) => offer.id === activeId);
+  const selectedOffer: Offer | undefined = currentOffers.find((offer) => offer.id === activeId);
 
   return (
     <div className="page page--gray page--main">
@@ -25,15 +28,7 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
         <div className="container">
           <div className="header__wrapper">
             <div className="header__left">
-              <a className="header__logo-link header__logo-link--active">
-                <img
-                  className="header__logo"
-                  src="img/logo.svg"
-                  alt="6 cities logo"
-                  width="81"
-                  height="41"
-                />
-              </a>
+              <Logo />
             </div>
             <nav className="header__nav">
               <ul className="header__nav-list">
@@ -62,47 +57,14 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
         <div className="tabs">
-          <section className="locations container">
-            <ul className="locations__list tabs__list">
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Paris</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Cologne</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Brussels</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <a className="locations__item-link tabs__item tabs__item--active">
-                  <span>Amsterdam</span>
-                </a>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Hamburg</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Dusseldorf</span>
-                </Link>
-              </li>
-            </ul>
-          </section>
+          <CityList cities={CITIES}/>
         </div>
         <div className="cities">
           <div className="cities__places-container container">
             <section className="cities__places places">
               <h2 className="visually-hidden">Places</h2>
               <b className="places__found">
-                {offers.length} places to stay in Amsterdam
+                {`${currentOffers.length} places to stay in ${currentCity.name}`}
               </b>
               <form className="places__sorting" action="#" method="get">
                 <span className="places__sorting-caption">Sort by</span>
@@ -130,10 +92,10 @@ function MainPage({ offers }: MainPageProps): JSX.Element {
                   </li>
                 </ul>
               </form>
-              <ListCard offers={offers} onCardHover={handleCardHover} />
+              <ListCard offers={currentOffers} onCardHover={handleCardHover} />
             </section>
             <div className="cities__right-section">
-              <Map city={offers[0].city} offers={offers} selectedOffer={selectedOffer} />
+              <Map city={currentCity} offers={currentOffers} selectedOffer={selectedOffer} />
             </div>
           </div>
         </div>

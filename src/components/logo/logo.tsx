@@ -11,7 +11,7 @@ const LOGO_SIZES: Record<LogoType, { width: number; height: number }> = {
   footer: { width: 64, height: 33 },
 };
 
-function Logo({type = 'header'}: LogoProps): JSX.Element {
+export function Logo({type = 'header'}: LogoProps): JSX.Element {
   const { width, height } = LOGO_SIZES[type];
   return (
     <Link className="header__logo-link" to='/'>
@@ -25,5 +25,3 @@ function Logo({type = 'header'}: LogoProps): JSX.Element {
     </Link>
   );
 }
-
-export default Logo;
