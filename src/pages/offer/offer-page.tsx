@@ -1,4 +1,4 @@
-import Logo from '../../components/logo/logo';
+import { Logo } from '../../components/logo/logo';
 import NotFoundPage from '../not-found-page/not-found-page';
 import { type Offer, type Review } from '../../types/types';
 import { Link } from 'react-router-dom';
@@ -10,19 +10,20 @@ import { Map } from '../../components/map/map';
 import { ListReview } from '../../components/list-review/list-review';
 import { REVIEW_LENGTH, AuthorizationStatus } from '../../const';
 import { ListCard } from '../../components/list-card/list-card';
+import { useAppSelector } from '../../hooks/index';
 
 type OfferPageProps = {
-  offers: Offer[];
   reviews: Review[];
   authorizationStatus: string;
-
 };
 
-function OfferPage({ offers, reviews, authorizationStatus }: OfferPageProps): JSX.Element {
+function OfferPage({ reviews, authorizationStatus }: OfferPageProps): JSX.Element {
+  const offers = useAppSelector((state) => state.offers);
+
   const { id: currentId } = useParams();
 
   const currentOffer = offers.find(
-    (offer) => offer.id === Number(currentId),
+    (offer) => offer.id === currentId,
   ) as Offer;
 
   if (!currentOffer) {
@@ -37,7 +38,7 @@ function OfferPage({ offers, reviews, authorizationStatus }: OfferPageProps): JS
 
   const countReview = sortedReviews.length;
 
-  const nearOffers = offers.filter((offer) => offer.id !== currentOffer.id);
+  const nearOffers = offers.filter((offer) => offer.id !== currentOffer.id && offer.city.name === currentOffer.city.name).slice(0, 3);
 
   return (
     <div className="page">

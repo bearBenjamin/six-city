@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import {Provider} from 'react-redux';
 import App from './components/app/app';
-import { offers } from './mock/offers';
 import { reviewList } from './mock/reviews';
+import {store} from './store';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement,
@@ -10,6 +11,8 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <App offers={offers} reviews={reviewList} />
+    <Provider store={store}>
+      <App reviews={reviewList} />
+    </Provider>
   </React.StrictMode>,
 );

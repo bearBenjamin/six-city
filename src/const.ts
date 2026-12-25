@@ -1,4 +1,55 @@
-import { type CardType, type RatingTitles } from './types/types';
+import { type CardType, type RatingTitles, type City } from './types/types';
+
+const CITIES: City[] = [
+  {
+    name: 'Paris',
+    location: {
+      latitude: 48.85661,
+      longitude: 2.351499,
+      zoom: 12,
+    },
+  },
+  {
+    name: 'Cologne',
+    location: {
+      latitude: 50.938361,
+      longitude: 6.959974,
+      zoom: 12,
+    },
+  },
+  {
+    name: 'Brussels',
+    location: {
+      latitude: 50.846557,
+      longitude: 4.351697,
+      zoom: 12,
+    },
+  },
+  {
+    name: 'Amsterdam',
+    location: {
+      latitude: 52.37454,
+      longitude: 4.897976,
+      zoom: 12,
+    },
+  },
+  {
+    name: 'Hamburg',
+    location: {
+      latitude: 53.550341,
+      longitude: 10.000654,
+      zoom: 12,
+    },
+  },
+  {
+    name: 'Dusseldorf',
+    location: {
+      latitude: 51.225402,
+      longitude: 6.776314,
+      zoom: 12,
+    },
+  },
+];
 
 const MAX_COUNT_RATING = 5;
 const STEP_RATING = 20;
@@ -29,7 +80,6 @@ const CARD_ARTICLE_CLASSES: Record<CardType, string> = {
   favorites: 'favorites__card place-card',
   'near-places': 'near-places__card place-card',
 };
-
 
 const RATING_STARS = Array.from(
   { length: MAX_COUNT_RATING },
@@ -62,6 +112,7 @@ enum AuthorizationStatus {
 }
 
 export {
+  CITIES,
   MAX_COUNT_RATING,
   STEP_RATING,
   MIN_REVIEW_LENGTH,

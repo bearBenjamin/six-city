@@ -10,7 +10,7 @@ type Location = {
 }
 
 type Offer = {
-  id: number;
+  id: string;
   price: number;
   rating: number;
   title: string;

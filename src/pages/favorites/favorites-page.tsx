@@ -1,13 +1,12 @@
-import Logo from '../../components/logo/logo';
+import { Logo } from '../../components/logo/logo';
 import { type Offer } from '../../types/types';
 import { Link } from 'react-router-dom';
 import { ListCard } from '../../components/list-card/list-card';
+import { useAppSelector } from '../../hooks/index';
 
-type FavoritePageProps = {
-  offers: Offer[];
-};
+function FavoritesPage() {
+  const offers = useAppSelector((state) => state.offers);
 
-function FavoritesPage({ offers }: FavoritePageProps) {
   const getOfferByCiti = offers.reduce<Record<string, Offer[]>>(
     (acc, offer) => {
       if (!offer.isFavorite) {

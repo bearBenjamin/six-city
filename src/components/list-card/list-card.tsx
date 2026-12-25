@@ -13,10 +13,6 @@ export function ListCard({
   onCardHover,
   cardType = 'cities'
 }: Offers) {
-  // eslint-disable-next-line no-console
-  console.log('cardType: ', cardType);
-  // eslint-disable-next-line no-console
-  console.log('LIST_CLASSES[cardType]: ', LIST_CARD_CLASSES[cardType]);
   const listOffers = offers.map((offer) => (
     <Card
       key={`${offer.id}`}
